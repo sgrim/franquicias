@@ -1,0 +1,19 @@
+#!/bin/sh
+# Maven Wrapper startup script for Unix/Linux/MacOS
+
+# Find the project basedir
+find_maven_basedir() {
+  basedir=$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")
+  echo "$basedir"
+}
+
+MAVEN_WRAPPER_JAR="$(find_maven_basedir)/.mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES="$(find_maven_basedir)/.mvn/wrapper/maven-wrapper.properties"
+
+# Download Maven if needed and launch
+if [ -r "$MAVEN_WRAPPER_JAR" ]; then
+  exec java $JAVA_OPTS -jar "$MAVEN_WRAPPER_JAR" "$@"
+else
+  # Fallback to system Maven
+  exec mvn "$@"
+fi

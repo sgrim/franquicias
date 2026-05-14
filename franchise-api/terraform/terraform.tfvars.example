@@ -1,0 +1,18 @@
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to version control
+
+app_name    = "franchise-api"
+aws_region  = "us-east-1"
+environment = "staging"
+
+# Database — use strong passwords in production
+db_username = "franchiseadmin"
+db_password = "ChangeMeInProduction!"
+db_name     = "franchisedb"
+
+# Scale as needed
+docdb_instance_count  = 1
+docdb_instance_class  = "db.t3.medium"
+task_cpu              = 512
+task_memory           = 1024
+service_desired_count = 2

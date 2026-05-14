@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: franchise-api
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://mongo:27017/franchisedb}
+      database: ${MONGODB_DATABASE:franchisedb}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.franchise: DEBUG
+    org.springframework.data.mongodb: DEBUG
